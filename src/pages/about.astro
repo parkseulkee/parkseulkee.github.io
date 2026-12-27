@@ -7,19 +7,18 @@ import { ABOUT } from '../content/about';
 
 <BaseLayout
   title="About — SLVIS"
-  screenLabel="ABOUT"
   activeId="about"
-  footerHint="[1] 게시판  [2] 프로젝트  [3] 소개  [4] 홈"
+  footerHint="[1] 글  [2] 프로젝트  [3] 소개  [4] 홈"
 >
   <section class="about-grid">
     <!-- LEFT: sticky profile -->
     <aside class="about-profile">
       <Tensi client:visible size={180} />
       <h1 class="screen sans about-name">{ABOUT.name}</h1>
-      <p class="amber about-role">{ABOUT.role}</p>
+      <p class="phos about-role">{ABOUT.role}</p>
       <p class="sans about-intro">{ABOUT.intro}</p>
 
-      <div class="about-rule"><SectionRule title="CONTACT" width={32} as="h2" /></div>
+      <div class="about-rule"><SectionRule title="CONTACT" /></div>
       <ul class="about-contact mono">
         <li>
           <span class="phos-dim">✉</span>
@@ -45,13 +44,13 @@ import { ABOUT } from '../content/about';
         </li>
       </ul>
 
-      <div class="about-rule"><SectionRule title="HIGHLIGHTS" width={32} as="h2" /></div>
+      <div class="about-rule"><SectionRule title="HIGHLIGHTS" /></div>
       <ul class="about-highlights mono">
         {
           ABOUT.highlights.map((h) => (
             <li>
               <span class="phos-dim about-hl-label">{h.label}</span>
-              <span class="amber about-hl-value">{h.value}</span>
+              <span class="phos about-hl-value">{h.value}</span>
               <span class="phos-dim about-hl-desc">{h.desc}</span>
             </li>
           ))
@@ -69,7 +68,7 @@ import { ABOUT } from '../content/about';
               class:list={['strength', i < ABOUT.strengths.length - 1 && 'has-rule']}
             >
               <div class="strength-head">
-                <span class="amber mono">▸</span>
+                <span class="phos mono">▸</span>
                 <span class="screen sans strength-title">{s.title}</span>
                 <span class="phos-dim mono strength-key">[{s.key}]</span>
               </div>
@@ -97,7 +96,7 @@ import { ABOUT } from '../content/about';
                     {t.title} ↗
                   </a>
                 ) : (
-                  <span class:list={['sans talk-title', t.isBook ? 'amber is-book' : 'screen']}>
+                  <span class:list={['sans talk-title', t.isBook ? 'phos is-book' : 'screen']}>
                     {t.isBook && <span class="talk-star">★</span>}
                     {t.title}
                   </span>
@@ -115,7 +114,7 @@ import { ABOUT } from '../content/about';
           {
             ABOUT.skills.map((row) => (
               <li>
-                <span class="amber mono stack-cat">{row.cat}</span>
+                <span class="phos mono stack-cat">{row.cat}</span>
                 <span class="stack-items">
                   {row.items.map((x) => (
                     <span class="chip">{x}</span>
@@ -133,7 +132,7 @@ import { ABOUT } from '../content/about';
           <Tensi client:visible size={72} animate={false} />
           <div>
             <div class="about-slvis-head">
-              <span class="amber sans">SLVIS</span>
+              <span class="phos sans">SLVIS</span>
               <span class="phos-dim mono">Smart Logical Virtual Intelligence System</span>
             </div>
             <p class="sans about-slvis-body">
@@ -150,7 +149,7 @@ import { ABOUT } from '../content/about';
 <style>
   .about-grid {
     display: grid;
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 320px minmax(0, 1fr);
     gap: 40px;
     flex: 1;
     min-height: 0;
@@ -165,7 +164,7 @@ import { ABOUT } from '../content/about';
     position: sticky;
     top: 16px;
     align-self: start;
-    max-height: calc(100vh - 200px);
+    max-height: calc(100svh - 32px);
     overflow-y: auto;
     padding-right: 4px;
   }
@@ -176,7 +175,7 @@ import { ABOUT } from '../content/about';
     background: var(--phos-line);
   }
   .about-name {
-    font-size: 28px;
+    font-size: 36px;
     font-weight: 600;
     margin: 22px 0 0;
     line-height: 1.1;
@@ -184,12 +183,12 @@ import { ABOUT } from '../content/about';
   .about-role {
     margin: 8px 0 0;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.2em;
   }
   .about-intro {
     margin: 18px 0 0;
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.75;
     color: var(--body);
   }
@@ -202,7 +201,7 @@ import { ABOUT } from '../content/about';
     list-style: none;
     padding: 0;
     margin: 0 0 10px;
-    font-size: 11px;
+    font-size: 13px;
     line-height: 2;
     width: 100%;
   }
@@ -217,7 +216,7 @@ import { ABOUT } from '../content/about';
     padding: 0;
     margin: 0;
     width: 100%;
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.9;
   }
   .about-highlights li {
@@ -228,15 +227,15 @@ import { ABOUT } from '../content/about';
     padding: 3px 0;
   }
   .about-hl-label {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.15em;
   }
   .about-hl-value {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
   }
   .about-hl-desc {
-    font-size: 10.5px;
+    font-size: 12.5px;
   }
 
   .about-body {
@@ -262,14 +261,14 @@ import { ABOUT } from '../content/about';
     margin-bottom: 8px;
   }
   .strength-title {
-    font-size: 15px;
+    font-size: 19px;
     font-weight: 600;
   }
   .strength-key {
-    font-size: 11px;
+    font-size: 13px;
   }
   .strength-desc {
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.85;
     color: var(--body);
     padding-left: 20px;
@@ -283,19 +282,19 @@ import { ABOUT } from '../content/about';
   }
   .talks li {
     display: grid;
-    grid-template-columns: 72px 1fr auto;
+    grid-template-columns: 72px 1fr minmax(90px, 24%);
     gap: 16px;
     padding: 10px 0;
     align-items: baseline;
   }
   .talks li.has-rule {
-    border-bottom: 1px dashed rgba(127, 255, 155, 0.1);
+    border-bottom: 1px dashed var(--dashed);
   }
   .talk-date {
-    font-size: 11px;
+    font-size: 13px;
   }
   .talk-title {
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.5;
   }
   .talk-title.is-book {
@@ -305,7 +304,7 @@ import { ABOUT } from '../content/about';
     margin-right: 4px;
   }
   .talk-venue {
-    font-size: 10.5px;
+    font-size: 12.5px;
     letter-spacing: 0.05em;
     text-align: right;
   }
@@ -322,7 +321,7 @@ import { ABOUT } from '../content/about';
     align-items: center;
   }
   .stack-cat {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.2em;
     font-weight: 500;
   }
@@ -344,38 +343,42 @@ import { ABOUT } from '../content/about';
     align-items: baseline;
     flex-wrap: wrap;
   }
-  .about-slvis-head .amber {
+  .about-slvis-head .phos {
     font-weight: 600;
     font-size: 14px;
   }
   .about-slvis-head .phos-dim {
-    font-size: 11px;
+    font-size: 13px;
   }
   .about-slvis-body {
     margin: 6px 0 0;
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.85;
     color: var(--body);
   }
 
   @media (max-width: 1024px) {
     .about-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 32px;
     }
     .about-profile {
       position: static;
       max-height: none;
+      overflow: visible;
+      padding: 0;
       align-items: center;
       text-align: center;
     }
     .about-profile .about-intro {
       text-align: left;
     }
+    .about-body { padding-right: 0; }
   }
   @media (max-width: 768px) {
     .talks li {
       grid-template-columns: 60px 1fr;
+      row-gap: 2px;
     }
     .talk-venue {
       grid-column: 1 / -1;

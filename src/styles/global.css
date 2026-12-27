@@ -2,13 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 기반 토큰은 crt.css 로 이동. 여기는 Tailwind 기초만 유지. */
-
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
-  a {
-    transition: color 0.12s ease;
-  }
+  a { transition: color .12s ease; }
+  :focus-visible { outline: 3px solid var(--lavender); outline-offset: 3px; }
+  ::selection { color: var(--bg); background: var(--lavender); }
 }

@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Tensi from '../components/Tensi.tsx';
+import PageIntro from '../components/PageIntro.astro';
 import SectionRule from '../components/SectionRule.astro';
 
 const opensourceProjects = [
   {
     title: 'parkseulkee.github.io',
-    description: '슬비스가 운영하는 개인 블로그 & 포트폴리오. Astro + Tailwind 기반 CRT/BBS 스타일.',
+    description: '슬비스가 운영하는 개인 블로그 & 포트폴리오. Astro + Tailwind 기반 픽셀 아트 BBS 스타일.',
     tech: ['Astro', 'Tailwind', 'TypeScript'],
     link: 'https://github.com/parkseulkee/parkseulkee.github.io',
     highlight: false,
@@ -73,21 +73,13 @@ const internalProjects = [
 
 <BaseLayout
   title="Projects — SLVIS"
-  screenLabel="PROJECTS"
   activeId="projects"
-  footerHint="[1] 게시판  [3] 소개  [4] 홈"
+  footerHint="[1] 글  [3] 소개  [4] 홈"
 >
-  <div class="projects-root bbs-scroll">
-    <div class="corner-mascot">
-      <Tensi client:visible size={96} />
-      <div class="corner-bubble">
-        <span class="amber mono">SLVIS ▸</span>
-        <p class="screen sans">
-          슬기님이 만들고 있는 것들이에요. 오픈소스와 사내 프로젝트로 나눠 놓았어요.
-        </p>
-      </div>
-    </div>
-
+  <PageIntro title="프로젝트">
+    슬기님이 만들고 있는 것들이에요. 오픈소스와 사내 프로젝트로 나눠 놓았어요.
+  </PageIntro>
+  <div>
     <div class="proj-group">
       <SectionRule title="OPEN SOURCE" />
       <ul class="proj-list">
@@ -98,12 +90,12 @@ const internalProjects = [
                 href={p.link}
                 target={p.external ? '_blank' : undefined}
                 rel={p.external ? 'noopener' : undefined}
-                class:list={['proj-row', p.highlight && 'is-pinned']}
+                class="proj-row"
               >
                 <div class="proj-head">
-                  <span class="proj-index amber mono">[{String(i + 1).padStart(2, '0')}]</span>
+                  <span class="proj-index phos mono">[{String(i + 1).padStart(2, '0')}]</span>
                   <span class="screen sans proj-name">{p.title}</span>
-                  {p.highlight && <span class="amber mono proj-pin">★ PINNED</span>}
+                  {p.highlight && <span class="phos mono proj-pin">★ PINNED</span>}
                   {p.external && <span class="phos-dim mono proj-ext">↗</span>}
                 </div>
                 <p class="sans proj-desc">{p.description}</p>
@@ -127,7 +119,7 @@ const internalProjects = [
             <li>
               <a href={p.link} class="proj-row">
                 <div class="proj-head">
-                  <span class="proj-index amber mono">[{String(i + 1).padStart(2, '0')}]</span>
+                  <span class="proj-index phos mono">[{String(i + 1).padStart(2, '0')}]</span>
                   <span class="screen sans proj-name">{p.title}</span>
                 </div>
                 <p class="sans proj-desc">{p.description}</p>
@@ -146,34 +138,6 @@ const internalProjects = [
 </BaseLayout>
 
 <style>
-  .projects-root {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    padding: 0 8px 40px 0;
-  }
-  .corner-mascot {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    margin: 4px 0 26px;
-  }
-  .corner-bubble {
-    flex: 1;
-    border: 1px dashed rgba(127, 255, 155, 0.25);
-    background: rgba(127, 255, 155, 0.02);
-    padding: 12px 16px;
-    font-size: 13px;
-    line-height: 1.6;
-  }
-  .corner-bubble .mono {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-  }
-  .corner-bubble p {
-    margin: 4px 0 0;
-  }
-
   .proj-group {
     margin-bottom: 32px;
   }
@@ -183,24 +147,20 @@ const internalProjects = [
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
   }
   .proj-row {
     display: block;
-    padding: 14px 16px;
-    border: 1px solid rgba(127, 255, 155, 0.15);
+    padding: 22px 14px;
+    border-bottom: 1px solid var(--dashed);
     text-decoration: none;
     color: inherit;
     transition: background 0.15s ease, border-color 0.15s ease;
   }
-  .proj-row:hover {
-    background: rgba(127, 255, 155, 0.05);
-    border-color: rgba(255, 204, 51, 0.3);
+  .proj-row:is(:hover, :focus-visible) {
+    background: var(--phos-soft);
+    border-color: var(--phos);
   }
-  .proj-row.is-pinned {
-    border-color: rgba(255, 204, 51, 0.4);
-    background: rgba(255, 204, 51, 0.04);
-  }
+  .proj-row:is(:hover, :focus-visible) .proj-name { color: var(--phos); }
   .proj-head {
     display: flex;
     align-items: baseline;
@@ -208,32 +168,38 @@ const internalProjects = [
     margin-bottom: 6px;
   }
   .proj-index {
-    font-size: 11px;
+    font-size: 15px;
     letter-spacing: 0.1em;
   }
   .proj-name {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: clamp(18px, 1.65vw, 24px);
+    font-weight: 700;
     flex: 1;
   }
   .proj-pin {
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 0.15em;
   }
   .proj-ext {
-    font-size: 11px;
+    font-size: 15px;
   }
   .proj-desc {
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--body);
     margin: 0 0 8px;
   }
   .proj-tech {
-    font-size: 10px;
-    color: rgba(127, 255, 155, 0.5);
+    font-size: 13px;
+    color: var(--phos-dim);
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .proj-row { padding-inline: 4px; }
+    .proj-index, .proj-pin { display: none; }
+    .proj-desc { font-size: 15px; }
+    .proj-tech { font-size: 12px; gap: 4px 8px; }
   }
 </style>

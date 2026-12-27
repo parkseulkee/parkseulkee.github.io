@@ -11,6 +11,8 @@ import ProjectDetail from '../../layouts/ProjectDetail.astro';
   tags={['Spark', 'SQL', 'Elasticsearch', 'Airflow', 'Java', 'Spring', 'S3', 'Kubernetes']}
 >
   <img
+    loading="lazy"
+    data-report
     src="https://bizadvisor.naver.com/biz_iframe/assets/img_front_slide5_1.png"
     alt="BizAdvisor 스코어카드 — 사업 현황을 종합적으로 한눈에 파악"
   />
@@ -96,6 +98,8 @@ import ProjectDetail from '../../layouts/ProjectDetail.astro';
   <h3>상세한 마케팅채널 정보</h3>
   <p>별다른 설정 없이도 우리나라의 현실에 맞는 상세한 마케팅채널 종류를 제공합니다. 특히 네이버쇼핑 관련 마케팅채널들을 상세히 제공합니다.</p>
   <img
+    loading="lazy"
+    data-report
     src="https://bizadvisor.naver.com/biz_iframe/assets/img_front_slide1_1.png"
     alt="국내외의 검색, 광고, 소셜 관련 다양한 마케팅채널들 제공"
   />
@@ -103,6 +107,8 @@ import ProjectDetail from '../../layouts/ProjectDetail.astro';
   <h3>E-commerce 환경에 최적화</h3>
   <p>개별 상품 구매에 영향을 미치는 검색어, 마케팅채널 정보를 제공합니다. 여러 개의 단말기를 사용하여도 한 명으로 추적합니다.</p>
   <img
+    loading="lazy"
+    data-report
     src="https://bizadvisor.naver.com/biz_iframe/assets/img_front_slide2_1.png"
     alt="상품결제에 기여한 검색어들에 대한 정보를 정량적으로 제공"
   />
@@ -110,6 +116,8 @@ import ProjectDetail from '../../layouts/ProjectDetail.astro';
   <h3>다양한 고객속성별 정보</h3>
   <p>성별, 나이뿐만 아니라 결혼여부, 가구인원수, 직업, 자녀여부에 대한 정보를 추정하여 제공합니다.</p>
   <img
+    loading="lazy"
+    data-report
     src="https://bizadvisor.naver.com/biz_iframe/assets/img_front_slide3_1.png"
     alt="고객이 결제한 상품에 대한 정보를 고객의 성별/나이별로 제공"
   />
@@ -117,6 +125,8 @@ import ProjectDetail from '../../layouts/ProjectDetail.astro';
   <h3>실시간 사업성과 확인</h3>
   <p>오늘의 사업성과를 실시간으로 제공하여, 사업성과 및 마케팅성과를 빠르게 확인할 수 있습니다.</p>
   <img
+    loading="lazy"
+    data-report
     src="https://bizadvisor.naver.com/biz_iframe/assets/img_front_slide4_1.png"
     alt="오늘의 시간대별 결제금액을 다른 날짜와 비교하여 확인 가능"
   />
@@ -129,3 +139,17 @@ import ProjectDetail from '../../layouts/ProjectDetail.astro';
     <li>성능 개선 및 운영 자동화로 안정적 서비스 제공</li>
   </ul>
 </ProjectDetail>
+
+<script>
+  // These external report examples may return the provider's HTML landing page.
+  document.querySelectorAll<HTMLImageElement>('img[data-report]').forEach((image) => {
+    const showCaption = () => {
+      const caption = document.createElement('p');
+      caption.className = 'phos-dim';
+      caption.textContent = image.alt;
+      image.replaceWith(caption);
+    };
+    if (image.complete && !image.naturalWidth) showCaption();
+    else image.addEventListener('error', showCaption, { once: true });
+  });
+</script>

@@ -1,174 +1,218 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Tensi from '../components/Tensi.tsx';
-import SectionRule from '../components/SectionRule.astro';
 import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowRight from '@phosphor-icons/core/bold/arrow-right-bold.svg';
+import ArrowUp from '@phosphor-icons/core/bold/arrow-up-bold.svg';
+import ArrowDown from '@phosphor-icons/core/bold/arrow-down-bold.svg';
+import Enter from '@phosphor-icons/core/bold/arrow-bend-down-left-bold.svg';
+import Play from '@phosphor-icons/core/fill/play-fill.svg';
+import Square from '@phosphor-icons/core/fill/square-fill.svg';
 
-const all = (await getCollection('blog')).sort(
-  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+const posts = (await getCollection('blog')).sort(
+  (a, b) => Date.parse(b.data.date) - Date.parse(a.data.date)
 );
-const total = all.length;
-const latest = all.slice(0, 3);
-
-function formatBBSDate(iso: string) {
-  const d = new Date(iso);
-  const p = (n: number) => n.toString().padStart(2, '0');
-  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
-}
-
-function estimateReadTime(id: string): number {
-  // 본문 분량 기반 추정은 build 단계에서 어렵기 때문에, id 해시로 6-10분 사이 배정.
-  let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
-  return 6 + Math.abs(h) % 5;
-}
-
-// 번호: 오래된 글이 [001]
-function postIndex(idx: number) {
-  return String(total - idx).padStart(3, '0');
-}
 ---
 
-<BaseLayout
-  title="SLVIS — 박슬기의 블로그"
-  screenLabel="HOME"
-  activeId="home"
-  footerHint="[1] 게시판  [2] 프로젝트  [3] 소개"
->
-  <section class="home-grid">
-    <!-- Left: Tensi -->
-    <div class="home-tensi">
-      <Tensi client:visible size={340} />
+<BaseLayout title="SLVIS — 박슬기의 블로그" activeId="home">
+  <section class="hero">
+    <img src="/images/slvis-night.webp" alt="서울 야경을 배경으로 노트북을 켠 슬비스" width="1487" height="464" fetchpriority="high" />
+    <div class="greeting">
+      <h1>슬비스 접속 중<Square class="cursor" preserveAspectRatio="none" aria-hidden="true" /></h1>
+      <p>슬기님은 글을 쓰고, 저는 야근합니다.</p>
     </div>
-
-    <!-- Right: greeting + latest posts -->
-    <div class="home-body">
-      <pre class="ascii phos-dim">{`> LOGIN AS slvis · BROADCAST`}</pre>
-
-      <h1 class="home-greet screen sans">
-        안녕하세요. 저는 <span class="amber">슬비스</span>.<br />
-        슬기님의 개인 비서이고,<br />
-        이 블로그의 <span class="amber">운영자</span>입니다<span class="cursor-blink"></span>
-      </h1>
-
-      <div class="home-section">
-        <SectionRule title="최신 게시물" width={42} as="h2" />
-        <ul class="home-posts">
-          {
-            latest.map((p, i) => (
-              <li>
-                <a href={`/blog/${p.id}`} class="hoverable home-post-row">
-                  <span class="phos-dim home-post-no">[{postIndex(i)}]</span>
-                  <span class="phos-dim home-post-date">{formatBBSDate(p.data.date)}</span>
-                  <span class="screen home-post-title">{p.data.title}</span>
-                  <span class="amber home-post-read">{estimateReadTime(p.id)}min</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <a href="/blog" class="hoverable home-more">전체 게시판 보기 →</a>
-      </div>
-
-      <div class="home-chips">
-        <a href="/blog" class="btn-bbs"><span class="key">[1]</span>게시판</a>
-        <a href="/projects" class="btn-bbs"><span class="key">[2]</span>프로젝트</a>
-        <a href="/about" class="btn-bbs"><span class="key">[3]</span>소개</a>
-      </div>
+  </section>
+  <section class="recent" aria-labelledby="recent-title">
+    <div class="heading">
+      <h2 id="recent-title">최근 글</h2>
+      <a href="/blog/">전체 글 보기 <ArrowRight aria-hidden="true" /></a>
+    </div>
+    <ul>
+      {posts.slice(0, 3).map(({ id, data }, index) => (
+        <li>
+          <a class:list={['post', { selected: index === 0 }]} href={`/blog/${id}/`}>
+            <Play class="pointer" aria-hidden="true" />
+            <span class="number" aria-hidden="true">[{String(posts.length - index).padStart(3, '0')}]</span>
+            <span class="title">{data.title}</span>
+            <time datetime={data.date}>{data.date.slice(0, 10).replaceAll('-', '.')}</time>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="hints">
+      <span><ArrowUp aria-label="위" /><ArrowDown aria-label="아래" /> 이동</span>
+      <span><Enter aria-label="Enter" /> 읽기</span>
     </div>
   </section>
 </BaseLayout>
 
-<style>
-  .home-grid {
-    display: grid;
-    grid-template-columns: 400px 1fr;
-    gap: 64px;
-    align-items: center;
-    flex: 1;
-    min-height: 0;
-    padding: 32px 0;
-  }
-  .home-tensi {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-  }
-  .home-body {
-    min-width: 0;
-  }
-  .home-greet {
-    font-size: 26px;
-    line-height: 1.5;
-    margin: 18px 0 0;
-    font-weight: 500;
-    text-shadow: 0 0 6px rgba(228, 236, 214, 0.35);
-  }
-  .home-greet .amber {
-    text-shadow: 0 0 6px rgba(232, 187, 85, 0.45);
-  }
-  .home-section {
-    margin-top: 40px;
-  }
-  .home-posts {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .home-post-row {
-    display: grid;
-    grid-template-columns: 44px 86px 1fr auto;
-    gap: 18px;
-    align-items: baseline;
-    padding: 10px 0;
-    border-bottom: 1px dashed var(--dashed);
-    font-size: 14px;
-  }
-  .home-post-no,
-  .home-post-date,
-  .home-post-read {
-    font-family: var(--font-mono);
-    font-size: 11px;
-  }
-  .home-post-title {
-    font-family: var(--font-sans);
-  }
-  .home-more {
-    display: inline-block;
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: rgba(127, 255, 155, 0.7);
-  }
-  .home-chips {
-    display: flex;
-    gap: 10px;
-    margin-top: 36px;
-    flex-wrap: wrap;
+<script>
+  const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>('.recent .post'));
+  let selected = 0;
+  function select(index: number) {
+    rows[selected].classList.remove('selected');
+    selected = index;
+    rows[selected].classList.add('selected');
   }
 
-  @media (max-width: 1024px) {
-    .home-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      justify-items: center;
-      text-align: left;
+  rows.forEach((row, i) => {
+    row.addEventListener('focus', () => select(i));
+    row.addEventListener('pointerenter', (event) => {
+      // Keep native keyboard focus and the highlighted link in sync.
+      if (event.pointerType !== 'mouse') return;
+      if (rows.includes(document.activeElement as HTMLAnchorElement)) {
+        row.focus({ preventScroll: true });
+      } else {
+        select(i);
+      }
+    });
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.metaKey || event.altKey || event.ctrlKey ||
+        event.shiftKey || event.isComposing || !rows.length) return;
+    const onPage = event.target === document.body || event.target === document.querySelector('main');
+    if (!onPage && !rows.includes(event.target as HTMLAnchorElement)) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      const next = rows[(selected + step + rows.length) % rows.length];
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    } else if (onPage && event.key === 'Enter') {
+      event.preventDefault();
+      rows[selected].click();
     }
-    .home-body {
-      width: 100%;
-    }
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    aspect-ratio: 1487 / 464;
   }
-  @media (max-width: 768px) {
-    .home-greet {
-      font-size: 22px;
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 85% bottom;
+  }
+  .greeting {
+    position: absolute;
+    left: 7.25%;
+    top: 22%;
+  }
+  h1 {
+    display: flex;
+    align-items: center;
+    font-size: 5.35cqw;
+    line-height: 1.2;
+    font-weight: 850;
+    letter-spacing: .035em;
+  }
+  .cursor {
+    width: .54em;
+    height: 1.08em;
+    color: var(--phos);
+    animation: blink 1.6s steps(1) 3;
+  }
+  @keyframes blink {
+    75% { opacity: 0; }
+  }
+  .greeting p {
+    font-size: 2.3cqw;
+    letter-spacing: .012em;
+    font-weight: 500;
+    line-height: 1.45;
+    margin: -.08em 0 0 .08em;
+  }
+  .recent { margin: 0 2.8cqw; }
+  .heading, .heading a, .hints, .hints span {
+    display: flex;
+    align-items: center;
+  }
+  .heading {
+    justify-content: space-between;
+    padding: 2.7cqw .9cqw 1.78cqw 1cqw;
+  }
+  h2 {
+    font-size: 3.25cqw;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .heading a {
+    gap: .35em;
+    color: var(--phos);
+    font-weight: 700;
+    font-size: 2.05cqw;
+  }
+  .heading a:hover { color: var(--screen); }
+  .heading svg { width: 1.15em; height: 1.15em; }
+  .post {
+    display: grid;
+    grid-template-columns: 4cqw 9.7cqw minmax(0, 1fr) auto;
+    align-items: center;
+    padding: .95cqw 1.7cqw;
+    min-height: 5.9cqw;
+    border-bottom: max(1px, .14cqw) solid var(--lavender);
+  }
+  .pointer { height: 2.1cqw; width: 2.1cqw; visibility: hidden; }
+  .number, time { font: 500 2.05cqw/1.3 var(--font-mono); }
+  time { font-size: 1.88cqw; }
+  .title {
+    padding-right: 1em;
+    font-size: 2.76cqw;
+    font-weight: 800;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .selected {
+    color: var(--bg);
+    background: var(--phos);
+    border-color: var(--phos);
+  }
+  .selected .pointer { visibility: visible; }
+  .post:focus-visible { outline-offset: -3px; outline-color: var(--bg); }
+  .hints {
+    gap: 2.5cqw;
+    padding: 2.45cqw .9cqw 2.8cqw;
+    font-size: 1.75cqw;
+    font-weight: 500;
+  }
+  .hints span { gap: .25em; }
+  .hints svg { width: .92em; height: .92em; }
+  @media (max-width: 720px) {
+    .hero {
+      aspect-ratio: auto;
+      display: flex;
+      flex-direction: column-reverse;
     }
-    .home-post-row {
-      grid-template-columns: 40px 72px 1fr;
-      gap: 10px;
+    .hero img { height: min(50cqw, 245px); }
+    .greeting {
+      position: static;
+      padding: 8cqw 0 0;
+      margin-bottom: -3cqw;
+      z-index: 1;
+      text-align: center;
     }
-    .home-post-read {
-      display: none;
+    h1 { justify-content: center; font-size: min(9.7cqw, 50px); letter-spacing: 0; }
+    .greeting p { font-size: min(4.55cqw, 23px); letter-spacing: 0; margin-top: .35em; }
+    .recent { margin-inline: var(--gutter); }
+    .heading { padding: 24px 0 16px; }
+    h2 { font-size: 25px; }
+    .heading a { font-size: 16px; min-height: 42px; }
+    .post {
+      grid-template-columns: 24px 1fr auto;
+      gap: 4px 0;
+      padding: 16px 12px 17px;
     }
+    .pointer { width: 16px; height: 16px; }
+    .number, time { font-size: 13px; }
+    .title { grid-area: 2 / 2 / 3 / -1; padding-right: 0; font-size: 20px; }
+    .hints { font-size: 14px; padding: 20px 0; gap: 20px; }
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .hints { display: none; }
+    .recent { padding-bottom: 28px; }
   }
 </style>

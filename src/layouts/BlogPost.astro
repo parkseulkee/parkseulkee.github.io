@@ -19,10 +19,9 @@ const { title, subtitle, date, categories, tags } = Astro.props;
   categories={categories}
   tags={tags}
   backHref="/blog"
-  backLabel="← 게시판으로"
-  screenLabel="READING"
+  backLabel="← 글 목록으로"
   activeId="blog"
-  footerHint="[Q/ESC] 목록으로  ·  [1] 게시판  [4] 홈"
+  footerHint="[Q/ESC] 목록으로  ·  [1] 글  [4] 홈"
 >
   <slot />
 </Reading>

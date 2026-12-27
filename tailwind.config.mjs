@@ -4,16 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "#000a04",
-        phos: "#7fff9b",
-        "phos-dim": "rgba(127, 255, 155, 0.55)",
-        "phos-line": "rgba(127, 255, 155, 0.2)",
-        amber: "#ffcc33",
-        screen: "#eaf3de",
+        bg: "var(--bg)",
+        phos: "var(--phos)",
+        "phos-dim": "var(--phos-dim)",
+        "phos-line": "var(--phos-line)",
+        amber: "var(--amber)",
+        screen: "var(--screen)",
       },
       fontFamily: {
-        sans: ["Pretendard", "system-ui", "-apple-system", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-mono)"],
       },
     },
   },

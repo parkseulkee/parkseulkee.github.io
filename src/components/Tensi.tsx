@@ -178,18 +178,6 @@ export default function Tensi({ size = 360, animate = true }: Props) {
     const draw = (t: number) => {
       ctx.clearRect(0, 0, size, size);
 
-      // Screen backdrop
-      ctx.fillStyle = "#061408";
-      ctx.fillRect(0, 0, size, size);
-
-      // Intra-sprite scanlines for medium+ sizes
-      if (size > 150) {
-        ctx.fillStyle = "rgba(0,0,0,0.12)";
-        for (let y = 0; y < size; y += 3) {
-          ctx.fillRect(0, y, size, 1);
-        }
-      }
-
       const g = gazeRef.current;
       const idl = idleRef.current;
       const animating = motionRef.current;
@@ -211,7 +199,7 @@ export default function Tensi({ size = 360, animate = true }: Props) {
 
       const tilt = animating && !idl ? Math.round(lx * 1.4) : 0;
       const dyh = animating && !idl ? Math.round(ly * 0.6) : 0;
-      const blink = animating && !idl && Math.sin(t / 600) > 0.96;
+      const blink = animating && !idl && Math.sin(t / 600) > 0.994;
 
       // Glitch: shift rows 1-2 horizontally
       const glitchActive = animating && glitchRef.current > 0;
@@ -228,29 +216,11 @@ export default function Tensi({ size = 360, animate = true }: Props) {
           const gx = glitchActive && (y === 10 || y === 11) ? glitchShift : 0;
           let c1 = col;
           if (blink && y >= 11 && y <= 13 && (k === "e" || k === "w")) {
-            c1 = PAL.f as string;
+            c1 = (y === 12 ? PAL.e : PAL.f) as string;
           }
           ctx.fillStyle = c1;
           ctx.fillRect((x + dx + gx) * PX, (y + dy) * PX, PX + 0.5, PX + 0.5);
         }
-      }
-
-      // Vignette + sweep (larger sizes only)
-      if (size > 150) {
-        const vg = ctx.createRadialGradient(
-          size / 2,
-          size / 2,
-          size * 0.4,
-          size / 2,
-          size / 2,
-          size * 0.78,
-        );
-        vg.addColorStop(0, "rgba(0,0,0,0)");
-        vg.addColorStop(1, "rgba(0,0,0,0.45)");
-        ctx.fillStyle = vg;
-        ctx.fillRect(0, 0, size, size);
-
-        // 상시 스윕 스캔라인은 주변시 피로도 큼 → 제거. vignette만으로 충분.
       }
 
       if (animating) {
@@ -277,12 +247,6 @@ export default function Tensi({ size = 360, animate = true }: Props) {
         position: "relative",
         width: size,
         height: size,
-        background: "#061408",
-        borderRadius: size > 150 ? 14 : 3,
-        boxShadow:
-          size > 150
-            ? "inset 0 0 40px rgba(0,0,0,0.6), 0 0 14px rgba(155,229,173,0.08)"
-            : "none",
         overflow: "hidden",
         flexShrink: 0,
       }}

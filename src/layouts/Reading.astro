@@ -24,7 +24,6 @@ interface Props {
   backLabel: string;
   /** Q/ESC 누르면 이동할 경로. 미지정 시 backHref 사용 */
   returnKey?: string;
-  screenLabel: string;
   activeId: 'blog' | 'projects';
   footerHint: string;
 }
@@ -42,7 +41,6 @@ const {
   backHref,
   backLabel,
   returnKey,
-  screenLabel,
   activeId,
   footerHint,
 } = Astro.props;
@@ -58,7 +56,6 @@ function formatBBSDate(iso: string) {
 
 <BaseLayout
   title={`${title} — SLVIS`}
-  screenLabel={screenLabel}
   activeId={activeId}
   footerHint={footerHint}
 >
@@ -72,12 +69,12 @@ function formatBBSDate(iso: string) {
           {
             categories && (
               <>
-                <span class="amber">{categories.toUpperCase()}</span>
+                <span class="phos">{categories.toUpperCase()}</span>
                 <span class="phos-dim">·</span>
               </>
             )
           }
-          {category && <span class="amber">[{category}]</span>}
+          {category && <span class="phos">[{category}]</span>}
           {date && <span class="phos-dim">{formatBBSDate(date)}</span>}
           {org && <span class="phos-dim">· {org}</span>}
           {
@@ -128,17 +125,15 @@ function formatBBSDate(iso: string) {
 
 <style>
   .reading-root {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    padding: 8px 10px 40px 0;
-    position: relative;
+    max-width: 760px;
+    margin-inline: auto;
+    padding-bottom: 32px;
   }
   .reading-back {
     display: inline-block;
     margin-bottom: 18px;
-    font-size: 11px;
-    color: rgba(155, 229, 173, 0.7);
+    font-size: 14px;
+    color: var(--phos);
   }
   .reading-head {
     display: flex;
@@ -157,14 +152,14 @@ function formatBBSDate(iso: string) {
     gap: 10px;
     align-items: baseline;
     flex-wrap: wrap;
-    font-size: 11px;
-    letter-spacing: 0.12em;
+    font-size: 14px;
+    letter-spacing: 0.02em;
     margin-bottom: 6px;
   }
   .reading-title {
-    font-size: 26px;
+    font-size: clamp(26px, 3vw, 38px);
     line-height: 1.35;
-    font-weight: 600;
+    font-weight: 780;
     margin: 4px 0 10px;
   }
   .reading-subtitle {
@@ -176,18 +171,18 @@ function formatBBSDate(iso: string) {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .reading-toc {
     max-width: 720px;
     margin: 0 auto 28px;
-    border: 1px dashed var(--phos-line);
+    border-left: 3px solid var(--lavender);
     padding: 14px 18px 16px;
-    background: rgba(155, 229, 173, 0.02);
+    background: var(--phos-soft);
   }
   .reading-toc-title {
-    font-size: 11px;
+    font-size: 14px;
     letter-spacing: 0.2em;
     margin: 0 0 10px;
   }
@@ -196,14 +191,14 @@ function formatBBSDate(iso: string) {
     padding: 0;
     margin: 0;
     font-family: var(--font-sans);
-    font-size: 13.5px;
+    font-size: 16px;
     line-height: 1.9;
     color: var(--body);
   }
   .reading-toc-list li::marker {
     color: var(--phos-dim);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 14px;
   }
   .reading-toc-list a {
     color: var(--body);
@@ -227,8 +222,14 @@ function formatBBSDate(iso: string) {
     margin: 60px auto 0;
     padding-top: 20px;
     border-top: 1px dashed var(--phos-line);
-    font-size: 12px;
+    font-size: 14px;
     max-width: 720px;
+  }
+  @media (max-width: 620px) {
+    .reading-head { display: block; }
+    .reading-head :global([role="img"]) { display: none; }
+    .reading-meta-line, .reading-tags { font-size: 12px; }
+    .reading-toc-list { font-size: 15px; }
   }
 </style>
 
@@ -278,7 +279,8 @@ function formatBBSDate(iso: string) {
     const returnTarget = root?.dataset.return || '/';
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing ||
+          tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'q' || e.key === 'Q' || e.key === 'Escape') {
         window.location.assign(returnTarget);
       }

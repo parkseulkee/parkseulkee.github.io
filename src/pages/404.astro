@@ -5,13 +5,12 @@ import Tensi from '../components/Tensi.tsx';
 
 <BaseLayout
   title="404 — SLVIS"
-  screenLabel="ERROR 404"
   activeId="other"
   footerHint="[4] 홈으로  ·  존재하지 않는 경로"
 >
   <section class="e404">
     <Tensi client:visible size={180} />
-    <pre class="ascii amber e404-code">
+    <pre class="ascii phos e404-code">
 {`┌───────────────┐
 │  ERROR  404   │
 └───────────────┘`}
@@ -22,7 +21,7 @@ import Tensi from '../components/Tensi.tsx';
     </p>
     <div class="e404-actions">
       <a href="/" class="btn-bbs"><span class="key">[4]</span>홈으로</a>
-      <a href="/blog" class="btn-bbs"><span class="key">[1]</span>게시판</a>
+      <a href="/blog" class="btn-bbs"><span class="key">[1]</span>전체 글</a>
     </div>
   </section>
 </BaseLayout>

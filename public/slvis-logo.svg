@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="10" fill="#05100a"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="8.5" fill="none" stroke="#9be5ad" stroke-width="1.5" opacity="0.55"/>
+  <rect width="64" height="64" rx="10" fill="#060a29"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="8.5" fill="none" stroke="#c59afa" stroke-width="1.5" opacity="0.55"/>
   <text x="32" y="40" text-anchor="middle"
         font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
         font-size="26" font-weight="700" letter-spacing="2"
-        fill="#9be5ad">SL</text>
-  <rect x="44" y="32" width="6" height="10" fill="#e8bb55"/>
+        fill="#c59afa">SL</text>
+  <rect x="44" y="32" width="6" height="10" fill="#82f9b6"/>
 </svg>
