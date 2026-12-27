@@ -69,20 +69,20 @@ const { activeId, footerHint } = Astro.props;
     white-space: nowrap;
   }
   .brand, .status {
-    font: max(14px, 1.65cqw)/1 'Press Start 2P', monospace;
+    font: clamp(.8125rem, 1.3cqw, 1rem)/1 'Press Start 2P', monospace;
     color: var(--lavender);
     padding-block: 12px;
   }
   .status {
     color: var(--phos);
-    font-size: max(11px, 1.02cqw);
+    font-size: clamp(.625rem, .9cqw, .6875rem);
     gap: 1.3cqw;
   }
   .status svg { width: 1.22em; height: 1.22em; }
   nav {
     margin-left: auto;
     gap: 3.25cqw;
-    font-size: max(16px, 1.45cqw);
+    font-size: var(--text-summary);
     font-weight: 600;
   }
   nav span {
@@ -109,8 +109,8 @@ const { activeId, footerHint } = Astro.props;
   @media (max-width: 700px) {
     .status, footer span { display: none; }
     header { padding: 0; min-height: 62px; }
-    nav { font-size: 15px; }
-    .brand { font-size: clamp(12px, 3.4cqw, 16px); }
+    nav { font-size: var(--text-ui); }
+    .brand { font-size: clamp(.6875rem, 3cqw, .8125rem); }
     footer { justify-content: center; }
   }
   @media (max-width: 480px) {

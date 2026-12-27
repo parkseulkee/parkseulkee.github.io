@@ -1,4 +1,10 @@
 :root {
+  --text-small: 0.8125rem;
+  --text-ui: 0.875rem;
+  --text-summary: 0.9375rem;
+  --text-body: 1rem;
+  --text-list: clamp(1rem, 1.25vw, 1.0625rem);
+  --text-page: clamp(1.5rem, 2.2vw, 1.8125rem);
   --bg: #060a29;
   --phos: #82f9b6;
   --lavender: #c59afa;
@@ -46,7 +52,7 @@ body {
   padding: 10px 16px;
   border: 1px solid var(--phos-line);
   color: var(--phos);
-  font: 15px var(--font-mono);
+  font: var(--text-ui) var(--font-mono);
 }
 .btn-bbs:hover {
   border-color: var(--phos);
@@ -57,8 +63,8 @@ body {
 .bbs-prose {
   font-family: var(--font-sans);
   color: var(--screen);
-  font-size: clamp(16px, 1.35vw, 18px);
-  line-height: 1.9;
+  font-size: var(--text-body);
+  line-height: 1.8;
   max-width: 720px;
 }
 
@@ -72,13 +78,13 @@ body {
   letter-spacing: 0.01em;
 }
 .bbs-prose h2 {
-  font-size: 24px;
+  font-size: 1.25rem;
   margin: 44px 0 14px;
   padding-bottom: 8px;
   border-bottom: 1px dashed var(--phos-line);
 }
 .bbs-prose h3 {
-  font-size: 20px;
+  font-size: 1.125rem;
   margin: 32px 0 12px;
 }
 .bbs-prose h4 {
@@ -138,7 +144,7 @@ body {
 }
 .bbs-prose code {
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: var(--text-small);
   color: var(--phos);
   background: var(--phos-soft);
   border: 1px solid var(--phos-line);
@@ -159,7 +165,7 @@ body {
   border: none;
   padding: 0;
   color: var(--screen);
-  font-size: 13.5px;
+  font-size: var(--text-small);
 }
 .bbs-prose hr {
   border: none;
@@ -179,7 +185,7 @@ body {
   overflow-wrap: normal;
   border-collapse: collapse;
   margin: 20px 0;
-  font-size: 13.5px;
+  font-size: var(--text-small);
 }
 .bbs-prose th,
 .bbs-prose td {

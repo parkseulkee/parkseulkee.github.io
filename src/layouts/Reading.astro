@@ -133,7 +133,7 @@ function formatBBSDate(iso: string) {
   .reading-back {
     display: inline-block;
     margin-bottom: 18px;
-    font-size: 14px;
+    font-size: var(--text-small);
     color: var(--phos);
   }
   .reading-head {
@@ -153,26 +153,26 @@ function formatBBSDate(iso: string) {
     gap: 10px;
     align-items: baseline;
     flex-wrap: wrap;
-    font-size: 14px;
+    font-size: var(--text-small);
     letter-spacing: 0.02em;
     margin-bottom: 6px;
   }
   .reading-title {
-    font-size: clamp(26px, 3vw, 38px);
+    font-size: var(--text-page);
     line-height: 1.35;
     font-weight: 780;
     margin: 4px 0 10px;
   }
   .reading-subtitle {
     color: var(--body);
-    font-size: 14px;
+    font-size: var(--text-ui);
     margin: 0 0 12px;
   }
   .reading-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    font-size: 14px;
+    font-size: var(--text-small);
   }
 
   .reading-toc {
@@ -183,7 +183,7 @@ function formatBBSDate(iso: string) {
     background: var(--phos-soft);
   }
   .reading-toc-title {
-    font-size: 14px;
+    font-size: var(--text-small);
     letter-spacing: 0.2em;
     margin: 0 0 10px;
   }
@@ -192,14 +192,14 @@ function formatBBSDate(iso: string) {
     padding: 0;
     margin: 0;
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: var(--text-ui);
     line-height: 1.9;
     color: var(--body);
   }
   .reading-toc-list li::marker {
     color: var(--phos-dim);
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: var(--text-small);
   }
   .reading-toc-list a {
     color: var(--body);
@@ -223,14 +223,13 @@ function formatBBSDate(iso: string) {
     margin: 60px auto 0;
     padding-top: 20px;
     border-top: 1px dashed var(--phos-line);
-    font-size: 14px;
+    font-size: var(--text-small);
     max-width: 720px;
   }
   @media (max-width: 620px) {
     .reading-head { display: block; }
     .reading-head :global([role="img"]) { display: none; }
     .reading-meta-line, .reading-tags { font-size: 12px; }
-    .reading-toc-list { font-size: 15px; }
   }
 </style>
 

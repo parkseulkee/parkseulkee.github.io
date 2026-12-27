@@ -10,7 +10,7 @@ const posts = (await getCollection('blog')).sort(
 const years = [...new Set(posts.map(({ data }) => data.date.slice(0, 4)))];
 ---
 
-<BaseLayout title="전체 글 — 박슬기 · SLVIS" description="박슬기의 개발 기록과 회고, NAVER D2 기고와 발표 영상을 연도별로 모았습니다." activeId="blog" footerHint="[3] 소개  [4] 홈">
+<BaseLayout title="전체 글 — 박슬기 · SLVIS" description="박슬기가 블로그에 쓴 개발 기록과 회고를 연도별로 모았습니다." activeId="blog" footerHint="[3] 소개  [4] 홈">
   <PageIntro title="전체 글">
     슬기님이 쓴 글 {posts.length}편을 연도별로 모아 뒀어요.
   </PageIntro>
@@ -50,10 +50,10 @@ const years = [...new Set(posts.map(({ data }) => data.date.slice(0, 4)))];
   }
   .title {
     font-weight: 700;
-    font-size: clamp(18px, 1.6vw, 23px);
+    font-size: var(--text-list);
   }
   time, .meta {
-    font: 14px/1.6 var(--font-mono);
+    font: var(--text-small)/1.6 var(--font-mono);
     color: var(--phos-dim);
   }
   .meta {

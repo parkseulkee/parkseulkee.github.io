@@ -178,11 +178,11 @@ const internalProjects = [
     margin-bottom: 6px;
   }
   .proj-index {
-    font-size: 15px;
+    font-size: var(--text-ui);
     letter-spacing: 0.1em;
   }
   .proj-name {
-    font-size: clamp(18px, 1.65vw, 24px);
+    font-size: var(--text-list);
     font-weight: 700;
     flex: 1;
   }
@@ -191,10 +191,10 @@ const internalProjects = [
     letter-spacing: 0.15em;
   }
   .proj-ext {
-    font-size: 15px;
+    font-size: var(--text-ui);
   }
   .proj-desc {
-    font-size: 16px;
+    font-size: var(--text-summary);
     line-height: 1.7;
     color: var(--body);
     margin: 0 0 8px;
@@ -209,7 +209,7 @@ const internalProjects = [
   @media (max-width: 600px) {
     .proj-row { padding-inline: 4px; }
     .proj-index, .proj-pin { display: none; }
-    .proj-desc { font-size: 15px; }
+    .proj-desc { font-size: var(--text-ui); }
     .proj-tech { font-size: 12px; gap: 4px 8px; }
   }
 </style>
