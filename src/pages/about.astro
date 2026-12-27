@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Tensi from '../components/Tensi.tsx';
+import SlvisLaptop from '../components/SlvisLaptop.astro';
 import SectionRule from '../components/SectionRule.astro';
 import { ABOUT } from '../content/about';
 import { careerDuration, joined } from '../lib/career';
@@ -15,7 +15,7 @@ import { careerDuration, joined } from '../lib/career';
   <section class="about-grid">
     <!-- LEFT: sticky profile -->
     <aside class="about-profile">
-      <Tensi client:visible size={180} />
+      <SlvisLaptop variant="portrait" width={168} />
       <h1 class="screen sans about-name">{ABOUT.name}</h1>
       <p class="phos about-role">{ABOUT.role}</p>
       <p class="sans about-intro">{ABOUT.intro}</p>
@@ -140,7 +140,7 @@ import { careerDuration, joined } from '../lib/career';
       <div class="bbs-section">
         <SectionRule title="ABOUT SLVIS" />
         <div class="about-slvis">
-          <Tensi client:visible size={72} animate={false} />
+          <SlvisLaptop width={72} />
           <div>
             <div class="about-slvis-head">
               <span class="phos sans">SLVIS</span>

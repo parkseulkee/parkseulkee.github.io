@@ -1,0 +1,96 @@
+---
+interface Props {
+  variant?: 'scene' | 'portrait' | 'icon';
+  width?: number;
+}
+
+const { variant = 'icon', width = 84 } = Astro.props;
+const scene = variant === 'scene';
+const headId = `slvis-${variant}-head`;
+const deskId = `slvis-${variant}-desk`;
+---
+
+<!-- Use the same coordinates for the overlay on the home scene and the standalone character. -->
+<svg
+  class="slvis-laptop"
+  class:list={{ scene }}
+  viewBox="1055 196 240 200"
+  x={scene ? 1055 : undefined}
+  y={scene ? 196 : undefined}
+  width={scene ? 240 : width}
+  height={scene ? 200 : Math.round(width * 200 / 240)}
+  role={scene ? undefined : 'img'}
+  aria-label={scene ? undefined : '헤드폰을 쓰고 노트북을 두드리는 슬비스'}
+  aria-hidden={scene ? 'true' : undefined}
+  shape-rendering="crispEdges"
+>
+  <defs>
+    <clipPath id={headId}>
+      <path d="M1093 198H1294V323H1273V341H1164V333H1155V325H1093Z" />
+    </clipPath>
+    {!scene && (
+      <clipPath id={deskId}>
+        <path d="M1057 326H1153V334H1161V341H1233V347H1242V361H1248V385H1212V392H1077V377H1070V362H1064V342H1057Z" />
+      </clipPath>
+    )}
+  </defs>
+  {scene ? (
+    <path fill="#060a29" d="M1094 198H1294V322H1269V340H1166V333H1155V325H1094Z" />
+  ) : (
+    <image href="/images/slvis-night.webp" width="1487" height="464" clip-path={`url(#${deskId})`} />
+  )}
+  <g class="nod">
+    <image href="/images/slvis-night.webp" width="1487" height="464" clip-path={`url(#${headId})`} />
+    <g class="blink">
+      <path fill="#ffe3c5" d="M1148 283h24v25h-24zM1204 283h24v25h-24z" />
+      <path fill="#090b2b" d="M1150 297h19v5h-19zM1206 297h19v5h-19z" />
+    </g>
+  </g>
+  <path class="glow" fill="#f3cbff" d="M1060 327H1149V332H1154V347H1160V361H1165V374H1171V390H1080V373H1073V357H1068V340H1060Z" />
+
+  <!-- Fingers alternate between adjacent keys and come to rest during the coffee break. -->
+  <g class="keyboard">
+    <g class="typing">
+      <path fill="#e0a448" d="M1207 365h20v4h5v9h-23z" />
+      <path fill="#ffe4c4" d="M1191 371h7v-5h19v4h7v8h-33z" />
+      <path fill="#fff2da" d="M1191 371h10v4h-10z" />
+      <path fill="#5f365d" d="M1198 362h12v4h-12z" />
+    </g>
+    <path class="fingers" fill="#ffdab5" d="M1176 380v-6h6v-5h9v11z" />
+  </g>
+</svg>
+
+<style>
+  .slvis-laptop { flex-shrink: 0; }
+  .blink, .glow { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .nod { animation: nod 4.8s steps(2) infinite; }
+    .blink { animation: eyes-close 6.2s step-end infinite; }
+    .glow { animation: glow 3.1s steps(5) infinite; }
+    .typing { animation: type .82s step-end infinite; }
+    .fingers { animation: type .82s -.41s step-end infinite; }
+    .scene .keyboard { animation: rest var(--cycle) step-end infinite; }
+  }
+
+  @keyframes nod {
+    0%, 35%, 70%, 100% { transform: translate(0, 0); }
+    15%, 55% { transform: translate(-2px, 4px); }
+    85% { transform: translate(2px, -2px); }
+  }
+  @keyframes eyes-close {
+    0%, 25%, 83%, 100% { opacity: 0; }
+    22%, 80% { opacity: 1; }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0; }
+    50% { opacity: .26; }
+  }
+  @keyframes type {
+    0%, 44%, 80% { transform: translate(0, 4px); }
+    21%, 63% { transform: translate(-3px, -4px); }
+  }
+  @keyframes rest {
+    0%, 72% { opacity: 1; }
+    61% { opacity: 0; }
+  }
+</style>

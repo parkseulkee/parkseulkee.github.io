@@ -1,10 +1,11 @@
 ---
 /**
  * Reading.astro — 긴 글 공용 레이아웃 (블로그 포스트 · 프로젝트 상세)
- * 헤더(Tensi + 메타 + 제목) / 목차 / 본문(bbs-prose) / 푸터 를 공통으로 제공.
+ * 헤더(캐릭터 + 메타 + 제목) / 목차 / 본문(bbs-prose) / 푸터 를 공통으로 제공.
  */
 import BaseLayout from './BaseLayout.astro';
 import Tensi from '../components/Tensi.tsx';
+import SlvisLaptop from '../components/SlvisLaptop.astro';
 
 interface Props {
   title: string;
@@ -64,7 +65,7 @@ function formatBBSDate(iso: string) {
     <a href={backHref} class="hoverable reading-back mono">{backLabel}</a>
 
     <header class="reading-head">
-      <Tensi client:visible size={80} />
+      {activeId === 'projects' ? <SlvisLaptop width={80} /> : <Tensi client:visible size={80} />}
       <div class="reading-meta">
         <div class="mono reading-meta-line">
           {

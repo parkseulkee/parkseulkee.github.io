@@ -5,7 +5,7 @@ const { title } = Astro.props;
 ---
 
 <div class="intro">
-  <Tensi client:visible size={84} />
+  <slot name="character"><Tensi client:visible size={84} /></slot>
   <div>
     <h1>{title}</h1>
     <p><slot /></p>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SlvisLaptop from '../components/SlvisLaptop.astro';
 import SectionRule from '../components/SectionRule.astro';
 
 const publicProjects = [
@@ -86,6 +87,7 @@ const internalProjects = [
   footerHint="[1] 글  [3] 소개  [4] 홈"
 >
   <PageIntro title="프로젝트">
+    <SlvisLaptop slot="character" />
     슬기님이 네이버에서 만든 서비스와 오픈소스, 책을 모아 뒀어요.
   </PageIntro>
   <div>

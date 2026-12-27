@@ -1,4 +1,6 @@
 ---
+import SlvisLaptop from './SlvisLaptop.astro';
+
 // All positions use the original artwork's 1487 × 464 pixel grid.
 const stars = [
   [152,59], [322,75], [498,155], [648,50], [711,79], [780,98],
@@ -15,11 +17,6 @@ const lights = [152, 230, 283, 349, 412, 500, 538, 602, 662, 722];
     <img src="/images/slvis-night.webp" width="1487" height="464" fetchpriority="high"
       alt="서울 야경을 배경으로 노트북을 두드리는 슬비스" />
     <svg viewBox="0 0 1487 464" aria-hidden="true" shape-rendering="crispEdges">
-      <defs>
-        <clipPath id="head-mask">
-          <path d="M1093 198H1294V323H1273V341H1164V333H1155V325H1093Z" />
-        </clipPath>
-      </defs>
       {stars.map(([x,y],i) => (
         <path d={`M${x-2} ${y-9}h4v7h7v4h-7v7h-4v-7h-7v-4h7z`}
           class="star" fill={i%2 ? '#f4dfff' : '#b793ff'} style={`animation-delay:-${i*1.7}s`} />
@@ -37,27 +34,7 @@ const lights = [152, 230, 283, 349, 412, 500, 538, 602, 662, 722];
         </g>
       ))}
 
-      <!-- Move the intact head in pixel steps. Keep the desk, laptop and shoulders fixed. -->
-      <path fill="#060a29" d="M1094 198H1294V322H1269V340H1166V333H1155V325H1094Z" />
-      <g class="nod">
-        <image href="/images/slvis-night.webp" width="1487" height="464" clip-path="url(#head-mask)" />
-        <g class="blink">
-          <path fill="#ffe3c5" d="M1148 283h24v25h-24zM1204 283h24v25h-24z" />
-          <path fill="#090b2b" d="M1150 297h19v5h-19zM1206 297h19v5h-19z" />
-        </g>
-      </g>
-      <path class="glow" fill="#f3cbff" d="M1060 327H1149V332H1154V347H1160V361H1165V374H1171V390H1080V373H1073V357H1068V340H1060Z" />
-
-      <!-- Fingers alternate between adjacent keys and come to rest during the coffee break. -->
-      <g class="keyboard">
-        <g class="typing">
-          <path fill="#e0a448" d="M1207 365h20v4h5v9h-23z" />
-          <path fill="#ffe4c4" d="M1191 371h7v-5h19v4h7v8h-33z" />
-          <path fill="#fff2da" d="M1191 371h10v4h-10z" />
-          <path fill="#5f365d" d="M1198 362h12v4h-12z" />
-        </g>
-        <path class="fingers" fill="#ffdab5" d="M1176 380v-6h6v-5h9v11z" />
-      </g>
+      <SlvisLaptop variant="scene" />
 
       <!-- Each pose joins the sleeve to the handle, following the mug's arc. -->
       <path fill="#060a29" d="M1276 345H1327V387H1276Z" />
@@ -125,13 +102,13 @@ const lights = [152, 230, 283, 349, 412, 500, 538, 602, 662, 722];
     left: 85%;
     transform: translateX(-85%);
   }
-  .art img, .art svg {
+  .art img, .art > svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
-  .art svg, .play, .paused .pause { display: none; }
+  .art > svg, .play, .paused .pause { display: none; }
   .paused .play { display: block; }
   button {
     position: absolute;
@@ -151,22 +128,16 @@ const lights = [152, 230, 283, 349, 412, 500, 538, 602, 662, 722];
     button { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .ready .art svg { display: block; }
-    .paused .art * { animation-play-state: paused; }
+    .ready .art > svg { display: block; }
+    .paused .art :global(*) { animation-play-state: paused; }
   }
   .star { animation: starlight 6.7s steps(4) infinite; }
   .beacon { animation: flash 2.8s steps(3) infinite; }
   .window { animation: lamp 13s steps(2) infinite; }
   .water { animation: ripple 3.6s steps(4) infinite; }
-  .nod { animation: nod 4.8s steps(2) infinite; }
-  .blink { animation: eyes-close 6.2s step-end infinite; }
-  .glow { animation: glow 3.1s steps(5) infinite; }
-  .typing { animation: type .82s step-end infinite; }
-  .fingers { animation: type .82s -.41s step-end infinite; }
   .steam { fill: none; stroke: #e9e2ff; stroke-width: 5; }
   .steam path { animation: rise 2.4s steps(6) infinite; }
   .steam path + path { animation-delay: -1.2s; }
-  .keyboard { animation: rest var(--cycle) step-end infinite; }
   .reach { animation: reach var(--cycle) step-end infinite; }
   .lift { animation: lift var(--cycle) step-end infinite; }
   .sip { animation: sip var(--cycle) step-end infinite; }
@@ -188,31 +159,10 @@ const lights = [152, 230, 283, 349, 412, 500, 538, 602, 662, 722];
     0%, 100% { transform: translateX(-8px); opacity: .1; }
     50% { transform: translateX(8px); opacity: .78; }
   }
-  @keyframes nod {
-    0%, 35%, 70%, 100% { transform: translate(0, 0); }
-    15%, 55% { transform: translate(-2px, 4px); }
-    85% { transform: translate(2px, -2px); }
-  }
-  @keyframes eyes-close {
-    0%, 25%, 83%, 100% { opacity: 0; }
-    22%, 80% { opacity: 1; }
-  }
-  @keyframes glow {
-    0%, 100% { opacity: 0; }
-    50% { opacity: .26; }
-  }
-  @keyframes type {
-    0%, 44%, 80% { transform: translate(0, 4px); }
-    21%, 63% { transform: translate(-3px, -4px); }
-  }
   @keyframes rise {
     0% { opacity: 0; }
     35% { opacity: .92; }
     100% { transform: translate(5px, -25px); opacity: 0; }
-  }
-  @keyframes rest {
-    0%, 72% { opacity: 1; }
-    61% { opacity: 0; }
   }
   @keyframes reach {
     0%, 62%, 72% { opacity: 0; }
