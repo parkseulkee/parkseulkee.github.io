@@ -6,15 +6,15 @@ categories: data_observability
 tags: [observability]
 ---
 
-[What is Data Observability? 5 Key Pillars To Know In 2023](https://www.montecarlodata.com/blog-what-is-data-observability/) 에서 발췌한 내용을 아래 정리합니다.
+[What Is Data Observability? — Monte Carlo](https://montecarlo.ai/blog-what-is-data-observability) 에서 발췌한 내용을 아래 정리합니다.
 > Data Observability tool 에 대해서 알고싶다면 아래 아티클을 참조하세요.
-> - [12 Popular Observability Tools in 2023](https://atlan.com/data-observability-tools/)
+> - [Data Observability Tools — Atlan](https://atlan.com/know/data-observability-tools/)
 
-Data Observability 는 데이터의 상태를 완전히 이해하는 조직의 능력이다. Data Observability는 DevOps 에서 학습한 모범 사례를 data pipeline observablity에 적용하여 data downtime 을 제거한다.
-- Data Observablity tools
+Data Observability 는 데이터의 상태를 완전히 이해하는 조직의 능력이다. Data Observability는 DevOps 에서 학습한 모범 사례를 data pipeline observability에 적용하여 data downtime 을 제거한다.
+- Data Observability tools
     - automated monitoring
     - automated root cause analysis
-    - [data lineage](https://www.montecarlodata.com/blog-data-lineage/)
+    - [data lineage](https://montecarlo.ai/blog-data-lineage)
     - data health insights to detect, resolve, and prevent data anomalies.
 
 > **Data downtime** — periods of time when data is partial, erroneous, missing, or otherwise inaccurate — only multiplies as data systems become increasingly complex, supporting an endless ecosystem of sources and consumers.
@@ -53,7 +53,7 @@ Data Observability 는 데이터의 상태를 완전히 이해하는 조직의 �
 
 데이터 엔지니어와 개발자에게는 data downtime 시간이 시간과 리소스 낭비를 의미하기 때문에 Data Observability가 중요하다. 데이터 소비자의 경우, data downtime이 의사 결정에 대한 자신감을 떨어트리게한다.
 
-그런 의미에서 데이터 파이프라인 모니터링 및 Data Observablity의 가치는 정말 귀중하다.
+그런 의미에서 데이터 파이프라인 모니터링 및 Data Observability의 가치는 정말 귀중하다.
 
 ## The key features of data observability tools
 
@@ -75,7 +75,7 @@ Data observability tool 은 보통 아래와 같은 기능을 제공한다.
 
 최고의 테스트 프로세스조차 불충분한 이유는 예측할 수 있는 것(known unknowns)와 예측할 수 없는 것(unknown unknowns)의 두 가지 유형의 데이터 품질 문제가 있기 때문이다.
 
-일부 팀은 대부분의 예측할 수 있는 부분을 다루기 위해 수백개의 테스틑 실시하지만 예측할 수 없는 부분을 다루는 효과적인 방법이 없다. Data Observablity가 적용되는 예측할 수 없는 부분의 몇 가지 예는 다음과 같다.
+일부 팀은 대부분의 예측할 수 있는 부분을 다루기 위해 수백개의 테스트를 실시하지만 예측할 수 없는 부분을 다루는 효과적인 방법이 없다. Data Observability가 적용되는 예측할 수 없는 부분의 몇 가지 예는 다음과 같다.
 - 하룻밤 사이에 5만개의 로우를 50만개로 바꾸는 JSON 스키마에 대한 우발적인 변경
 - ETL 에 의도하지 않은 변경이 발생하여 일부 테스트가 실행되지 않아 며칠 동안 눈에 띄지 않음
 - 현재 비즈니스 로직을 반영하도록 최근에 업데이트되지않은 테스트

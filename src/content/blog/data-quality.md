@@ -1,6 +1,6 @@
 ---
 date: '2022-12-02'
-title: Data Qaulity, 데이터 시스템을 구축하는 모든 사람에게 중요한 주제
+title: Data Quality, 데이터 시스템을 구축하는 모든 사람에게 중요한 주제
 subtitle: Data Quality 란 무엇일까
 categories: data_observability
 tags: [observability]
@@ -58,7 +58,7 @@ Data Quality 문제는 데이터 분석가와 분석 엔지니어에게 전가�
 
 - 데이터 정리 시간 절약
 - 데이터 정규화 및 ETL 가속화
-- anlytics-to-engineer 핸드오프 간소화
+- analytics-to-engineer 핸드오프 간소화
 - 프로덕션 데이터 파이프라인 및 데이터 품질 모니터링
 - 외부로부터 전달받은 새로운 데이터에 대한 검증 자동화
 - 데이터 파이프라인이 중단되는 경우, 디버깅 단순화에 대한 도움
@@ -67,8 +67,9 @@ Data Quality 문제는 데이터 분석가와 분석 엔지니어에게 전가�
 ## What is Data Observability?
 
 요즘 Data Quality에 알아보니 동시에 언급되는 개념이 있다. **바로 Data Observability.**
-언뜻보면 두개의 개념이 비슷해 보이는데 잘 정리한 Article 이 있길래 가져와봤으니 참고해도 좋을 것 같다.
+두 개념을 비교한 아래 그림은 SanjMo의 글에서 가져왔다. 원문 링크가 만료되어 관련 개념과 실제 적용 사례를 함께 남긴다.
 
-- [https://www.sanjmo.com/what-is-data-observability/](https://www.sanjmo.com/what-is-data-observability/)
+- [Data Observability 정리](/blog/do/)
+- [데이터 품질 이슈로 발생하는 data downtime을 줄이자 — NAVER D2](https://d2.naver.com/helloworld/5766317)
 
 ![](https://velog.velcdn.com/images/srk/post/92c51f2d-4009-4a7d-ac54-20c23e6d498f/image.png)

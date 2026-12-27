@@ -1,12 +1,14 @@
 ---
 date: '2022-12-22'
-title: kubernetes 설치
+title: Kubernetes 설치
 subtitle: CentOS 7 환경에서 Kubernetes 설치
 categories: k8s
 tags: [k8s]
 ---
 
-### 실습환경
+> **2026년 12월 업데이트** · 아래는 2022년의 실습 기록입니다. [CentOS Linux 7 지원](https://www.centos.org/centos-linux/)은 2024년 6월 30일에 끝났고, 본문에 나오는 [Google 패키지 저장소](https://kubernetes.io/blog/2023/08/31/legacy-package-repository-deprecation/)도 2024년 3월 4일에 종료됐습니다. 새로 설치한다면 지원 중인 운영체제에서 [kubeadm 설치 가이드](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)에 따라 버전별 `pkgs.k8s.io` 저장소를 설정하고 [클러스터 구성 가이드](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)를 참고하세요.
+
+### 실습 환경
 - CentOS 7.4 Virtual Machine (2vCPU, 4GB Mem, 100GB Disk) 3 node
 - 1 master & 2 worker 구성
 
@@ -26,7 +28,7 @@ $ vi /etc/sysconfig/selinux
 ```
 
 - IPTables 설정
-    - /ect/sysctl.d/k8s.conf 파일에서 ip6tables 관련 설정을 변경해주고 적용
+    - /etc/sysctl.d/k8s.conf 파일에서 ip6tables 관련 설정을 변경해주고 적용
     - 참고) 만약 sysctl 커맨드를 찾을 수 없다면, .bash_profile 파일을 열고 PATH 끝에 :/sbin/ 추가
     
 ```bash

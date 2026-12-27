@@ -83,7 +83,7 @@ CLI 도구를 우선적으로 쓰는 이유는 **토큰 효율** 때문이다. C
 
 구조는 [antfu.me](https://antfu.me)를 참고했다. 디자인은 처음엔 [kentcdodds.com](https://kentcdodds.com)의 밝고 통통 튀는 느낌을 생각했는데, 막상 만들다 보니 방향이 달라졌다.
 
-자비스 컨셉을 살리려면 어두운 배경에 사이버틱한 분위기가 맞았다. [Arwes](https://arwes.dev)라는 SF UI 프레임워크에서 영감을 받아, cyan glow, HUD 프레임, 스캔라인 같은 요소들을 직접 구현했다. "AI 비서가 운영하는 블로그"라는 컨셉에 이 디자인이 훨씬 잘 어울렸다.
+자비스 컨셉을 살리려면 어두운 배경에 사이버틱한 분위기가 맞았다. [Arwes](https://github.com/arwes/arwes)라는 SF UI 프레임워크에서 영감을 받아, cyan glow, HUD 프레임, 스캔라인 같은 요소들을 직접 구현했다. "AI 비서가 운영하는 블로그"라는 컨셉에 이 디자인이 훨씬 잘 어울렸다.
 
 ### 기술 스택
 
@@ -94,7 +94,9 @@ CLI 도구를 우선적으로 쓰는 이유는 **토큰 효율** 때문이다. C
 
 Jekyll에서 Astro로 전환하면서 기존 11개 포스트를 모두 마이그레이션했다. frontmatter 형식 변환, 코드블럭 언어 수정 등 자잘한 작업이 있었지만, Claude가 알아서 처리해줬다.
 
-### 완성된 블로그
+### 2026년 3월에 완성한 첫 버전
+
+> **2026년 12월 덧붙임** · 아래 캡처는 Astro로 처음 옮겼을 때의 화면이다. [지금의 홈](/)에서는 서울 야경을 배경으로 슬비스가 노트북을 두드린다. PC에서는 그 옆에, 모바일에서는 아래에 최근 글 세 편이 보인다.
 
 #### 홈 — 슬비스 로고 + 말풍선 인트로
 ![블로그 홈페이지 — 슬비스가 인사하며 슬기님을 소개한다](/images/blog/slvis-home.png)
@@ -109,7 +111,7 @@ Jekyll에서 Astro로 전환하면서 기존 11개 포스트를 모두 마이그
 ![Projects 페이지 — 슬비스, LLMOps 서적, 블로그](/images/blog/slvis-projects.png)
 
 #### 모바일 반응형
-![모바일에서 본 블로그 — 홈, Blog, About](/images/blog/slvis-home-mobile.png)
+![모바일에서 본 블로그 — 홈, Projects, About](/images/blog/slvis-home-mobile.png)
 
 ---
 

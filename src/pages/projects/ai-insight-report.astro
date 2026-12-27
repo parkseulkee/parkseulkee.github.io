@@ -5,11 +5,11 @@ import ProjectDetail from '../../layouts/ProjectDetail.astro';
 <ProjectDetail
   title="AI 기반 인사이트 리포트 개발"
   category="프로젝트"
-  tags={['LangChain', 'Streamlit', 'Python']}
+  tags={['LangChain', 'Langfuse', 'Streamlit', 'Python']}
 >
   <h2>배경</h2>
   <p>
-    BizAdvisor는 사업자에게 통계 데이터를 제공하지만, 많은 소규모 사업자들이 데이터를 어떻게 해석해야 하는지 어려움을 겪고 있었습니다.
+    <a href="/projects/bizadvisor/">BizAdvisor</a>를 운영하던 당시, 많은 소규모 사업자가 통계 데이터를 해석하는 데 어려움을 겪었습니다.
     팀 기획자가 사업주 대상 강의와 컨설팅을 진행했지만, 근본적인 해결이 되지 않았습니다.
     통계 데이터는 정해진 디멘전·메트릭을 하나씩 제공하다 보니, 유입수가 떨어졌을 때 특정 키워드 문제인지 상품 문제인지 연결해서 보는 것을 어려워했습니다.
   </p>
@@ -34,6 +34,8 @@ import ProjectDetail from '../../layouts/ProjectDetail.astro';
     Agent의 자율성을 포기하는 대신, 실행당 토큰 소모를 예측·제어할 수 있게 되어 운영 안정성을 확보했습니다.
     이 선택은 "더 좋은 기술"의 문제가 아니라 <strong>주어진 제약 속에서 서비스를 실제로 운영할 수 있는가</strong>의 문제였습니다.
   </p>
+
+  <p>워크플로와 에이전트가 다음 단계를 정하는 방식은 <a href="/blog/agent-workflow-harness/">NAVER D2 글과 발표 영상</a>에서 예시와 함께 설명했습니다.</p>
 
   <h2>드릴다운 워크플로우 설계</h2>
   <p>

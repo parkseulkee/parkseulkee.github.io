@@ -46,7 +46,7 @@ tags: [bigdata]
 
 ![](https://velog.velcdn.com/images/srk/post/8e04c61e-4818-49fe-83b2-9fe5496daef8/image.png)
 
-Data Lakehouse 는 일반적으로 모든 데이터 유형을 포함하는 Data Lake로 시작한다. 그런 다음 데이터는 [Delta Lake](https://docs.delta.io/latest/delta-intro.html) 형식 (Data Lake에 안정성을 제공하는 오픈 소스 스토리지 계층)으로 변환된다. Delta Lake는 기존 Data Warehouse 에서의 ACID 트랜잭션 프로세스를 Data Lake 위에서 지원한다.
+Data Lakehouse 는 일반적으로 모든 데이터 유형을 포함하는 Data Lake로 시작한다. 그런 다음 데이터는 [Delta Lake](https://docs.delta.io/) 형식 (Data Lake에 안정성을 제공하는 오픈 소스 스토리지 계층)으로 변환된다. Delta Lake는 기존 Data Warehouse 에서의 ACID 트랜잭션 프로세스를 Data Lake 위에서 지원한다.
 
 > **Delta Lake is an open source project that enables building a Lakehouse architecture on top of data lakes.** Delta Lake provides ACID transactions, scalable metadata handling, and unifies streaming and batch data processing on top of existing data lakes, such as S3, ADLS, GCS, and HDFS.
 

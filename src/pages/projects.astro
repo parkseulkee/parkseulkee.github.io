@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import SectionRule from '../components/SectionRule.astro';
 
-const opensourceProjects = [
+const publicProjects = [
   {
     title: 'parkseulkee.github.io',
     description: '슬비스가 운영하는 개인 블로그 & 포트폴리오. Astro + Tailwind 기반 픽셀 아트 BBS 스타일.',
@@ -34,69 +34,72 @@ const opensourceProjects = [
 
 const internalProjects = [
   {
-    title: 'BizAdvisor — 쇼핑 통계 Data Product',
+    title: '애즈 어시스턴트',
     description:
-      '복잡한 이커머스·플레이스 데이터를 판매/유입 두 축으로 설계해 사업자에게 인사이트를 제공하는 Data Product. 수집·집계·서빙 파이프라인 담당.',
+      '광고주가 대화로 성과를 조회하고, 지표가 달라진 이유와 개선 방법을 확인하는 AI 에이전트입니다. 초기 설계부터 개발, 배포까지 맡았습니다.',
+    tech: ['AI Agent', '광고 성과 분석', '네이버 애즈'],
+    link: '/projects/ads-assistant/',
+    highlight: true,
+  },
+  {
+    title: 'BizAdvisor — 쇼핑 통계 (서비스 종료)',
+    description:
+      '스마트스토어와 플레이스 사업자를 위해 판매와 유입 통계를 제공했던 서비스입니다. 데이터 수집부터 집계, 조회 API 개발까지 맡았습니다.',
     tech: ['Spark', 'Elasticsearch', 'Airflow', 'Java', 'Spring', 'S3'],
-    link: '/projects/bizadvisor',
+    link: '/projects/bizadvisor/',
   },
   {
     title: 'AI 기반 인사이트 리포트',
     description:
-      'LLM이 주요 지표를 드릴다운해 원인 분석과 개선 방안을 제시하는 자동 리포트. 기획~개발 리드. 프롬프트 엔지니어링 도구 및 LLMOps 체계 구축.',
-    tech: ['LangChain', 'Langfuse', 'Streamlit'],
-    link: '/projects/ai-insight-report',
+      '지표를 정해진 순서로 분석하고 LLM으로 변동 원인과 개선 방법을 설명하는 리포트입니다. 기획과 개발을 이끌고 프롬프트 평가 도구를 만들었습니다.',
+    tech: ['LangChain', 'Langfuse', 'Streamlit', 'Python'],
+    link: '/projects/ai-insight-report/',
   },
   {
     title: 'AI 데이터 분석 Agent',
     description:
       'LangGraph 기반 코드 실행형 분석 Agent. MCP로 Jupyter·Confluence·Jira 연동. 비개발 직군 셀프서비스 분석 가능.',
     tech: ['LangGraph', 'MCP', 'Python', 'Jupyter'],
-    link: '/projects/data-analysis-agent',
+    link: '/projects/data-analysis-agent/',
   },
   {
     title: '데이터 품질 및 옵저버빌리티',
     description:
-      '원천 6종·집계 12종·마트 3종 품질 규칙 적용. Datahub 연동으로 컬럼 리니지 기반 이슈 추적 체계 구축.',
-    tech: ['Great Expectations', 'Airflow', 'Datahub'],
-    link: '/projects/data-quality',
+      '원천 6종·집계 12종·마트 3종 품질 규칙 적용. DataHub 연동으로 컬럼 리니지 기반 이슈 추적 체계 구축.',
+    tech: ['Great Expectations', 'Airflow', 'DataHub'],
+    link: '/projects/data-quality/',
   },
   {
     title: '데이터 기반 기여도 모델 (DDA)',
     description:
       'Last-click 한계를 넘어 Google Fractribution 모델 직접 비교 검증 후 도입. 사내 리타겟팅 광고에도 활용.',
     tech: ['Spark', 'Python', 'SQL'],
-    link: '/projects/dda',
+    link: '/projects/dda/',
   },
 ];
 ---
 
 <BaseLayout
-  title="Projects — SLVIS"
+  title="프로젝트 — 박슬기 · SLVIS"
+  description="네이버 애즈 어시스턴트와 BizAdvisor 개발 경험, AI 데이터 분석 도구, 오픈소스와 저서를 소개합니다."
   activeId="projects"
   footerHint="[1] 글  [3] 소개  [4] 홈"
 >
   <PageIntro title="프로젝트">
-    슬기님이 만들고 있는 것들이에요. 오픈소스와 사내 프로젝트로 나눠 놓았어요.
+    슬기님이 네이버에서 만든 서비스와 오픈소스, 책을 모아 뒀어요.
   </PageIntro>
   <div>
     <div class="proj-group">
-      <SectionRule title="OPEN SOURCE" />
+      <SectionRule title="COMPANY · NAVER" />
       <ul class="proj-list">
         {
-          opensourceProjects.map((p, i) => (
+          internalProjects.map((p, i) => (
             <li>
-              <a
-                href={p.link}
-                target={p.external ? '_blank' : undefined}
-                rel={p.external ? 'noopener' : undefined}
-                class="proj-row"
-              >
+              <a href={p.link} class="proj-row">
                 <div class="proj-head">
                   <span class="proj-index phos mono">[{String(i + 1).padStart(2, '0')}]</span>
                   <span class="screen sans proj-name">{p.title}</span>
                   {p.highlight && <span class="phos mono proj-pin">★ PINNED</span>}
-                  {p.external && <span class="phos-dim mono proj-ext">↗</span>}
                 </div>
                 <p class="sans proj-desc">{p.description}</p>
                 <div class="proj-tech">
@@ -112,15 +115,22 @@ const internalProjects = [
     </div>
 
     <div class="proj-group">
-      <SectionRule title="COMPANY · NAVER" />
+      <SectionRule title="OPEN SOURCE & BOOK" />
       <ul class="proj-list">
         {
-          internalProjects.map((p, i) => (
+          publicProjects.map((p, i) => (
             <li>
-              <a href={p.link} class="proj-row">
+              <a
+                href={p.link}
+                target={p.external ? '_blank' : undefined}
+                rel={p.external ? 'noopener' : undefined}
+                class="proj-row"
+              >
                 <div class="proj-head">
                   <span class="proj-index phos mono">[{String(i + 1).padStart(2, '0')}]</span>
                   <span class="screen sans proj-name">{p.title}</span>
+                  {p.highlight && <span class="phos mono proj-pin">★ PINNED</span>}
+                  {p.external && <span class="phos-dim mono proj-ext">↗</span>}
                 </div>
                 <p class="sans proj-desc">{p.description}</p>
                 <div class="proj-tech">

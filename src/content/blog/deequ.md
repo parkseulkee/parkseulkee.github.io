@@ -5,7 +5,8 @@ subtitle: what is deequ?
 categories: data_observability
 tags: [observability]
 ---
-- [https://github.com/awslabs/deequ](https://github.com/awslabs/deequ)
+> 예제는 Deequ 2.0.0과 Spark 3.1 기준입니다. 다른 Spark 버전에 적용할 때는 [Deequ 공식 저장소](https://github.com/awslabs/deequ)에서 호환되는 패키지를 먼저 확인하세요.
+
 - [https://aws.amazon.com/ko/blogs/big-data/test-data-quality-at-scale-with-deequ/](https://aws.amazon.com/ko/blogs/big-data/test-data-quality-at-scale-with-deequ/)
 
 ## Deequ?

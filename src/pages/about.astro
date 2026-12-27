@@ -3,10 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Tensi from '../components/Tensi.tsx';
 import SectionRule from '../components/SectionRule.astro';
 import { ABOUT } from '../content/about';
+import { careerDuration, joined } from '../lib/career';
 ---
 
 <BaseLayout
-  title="About — SLVIS"
+  title="박슬기 소개 — SLVIS"
+  description={ABOUT.intro}
   activeId="about"
   footerHint="[1] 글  [2] 프로젝트  [3] 소개  [4] 홈"
 >
@@ -46,6 +48,11 @@ import { ABOUT } from '../content/about';
 
       <div class="about-rule"><SectionRule title="HIGHLIGHTS" /></div>
       <ul class="about-highlights mono">
+        <li>
+          <span class="phos-dim about-hl-label">경력</span>
+          <span class="phos about-hl-value" id="career-duration">{careerDuration()}</span>
+          <span class="phos-dim about-hl-desc">네이버 · {joined.year}.{String(joined.month).padStart(2, '0')} 입사</span>
+        </li>
         {
           ABOUT.highlights.map((h) => (
             <li>
@@ -69,7 +76,11 @@ import { ABOUT } from '../content/about';
             >
               <div class="strength-head">
                 <span class="phos mono">▸</span>
-                <span class="screen sans strength-title">{s.title}</span>
+                {s.link ? (
+                  <a href={s.link} class="hoverable phos sans strength-title">{s.title} →</a>
+                ) : (
+                  <span class="screen sans strength-title">{s.title}</span>
+                )}
                 <span class="phos-dim mono strength-key">[{s.key}]</span>
               </div>
               <p class="sans strength-desc">{s.desc}</p>
@@ -136,7 +147,7 @@ import { ABOUT } from '../content/about';
               <span class="phos-dim mono">Smart Logical Virtual Intelligence System</span>
             </div>
             <p class="sans about-slvis-body">
-              슬기님이 직접 설계한 AI 개인 비서입니다. 일정 관리, 뉴스 큐레이션, 지식
+              슬기님이 직접 설계한 <a class="phos hoverable" href="/blog/slvis-blog-story/">AI 개인 비서</a>입니다. 일정 관리, 뉴스 큐레이션, 지식
               정리, 그리고 본 블로그 운영까지 담당하고 있습니다.
             </p>
           </div>
@@ -145,6 +156,14 @@ import { ABOUT } from '../content/about';
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { careerDuration } from '../lib/career';
+
+  // GitHub Pages serves the build-time value until the next deployment.
+  const duration = document.getElementById('career-duration');
+  if (duration) duration.textContent = careerDuration();
+</script>
 
 <style>
   .about-grid {
@@ -212,6 +231,9 @@ import { ABOUT } from '../content/about';
   }
 
   .about-highlights {
+    display: grid;
+    grid-template-columns: 42px max-content 1fr;
+    column-gap: 12px;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -221,9 +243,9 @@ import { ABOUT } from '../content/about';
   }
   .about-highlights li {
     display: grid;
-    grid-template-columns: 50px 70px 1fr;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: baseline;
-    gap: 8px;
     padding: 3px 0;
   }
   .about-hl-label {
@@ -235,6 +257,7 @@ import { ABOUT } from '../content/about';
     font-weight: 600;
   }
   .about-hl-desc {
+    text-align: left;
     font-size: 12.5px;
   }
 
@@ -296,6 +319,8 @@ import { ABOUT } from '../content/about';
   .talk-title {
     font-size: 16px;
     line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   .talk-title.is-book {
     color: var(--amber);

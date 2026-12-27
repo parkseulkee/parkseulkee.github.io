@@ -5,7 +5,7 @@ subtitle: what is great expectations?
 categories: data_observability
 tags: [observability]
 ---
-- [https://docs.greatexpectations.io/docs/](https://docs.greatexpectations.io/docs/)
+> 본문은 Great Expectations 0.15.14 기준의 실습 기록입니다. 1.x에서는 데이터 소스 등록과 검증 방법이 달라졌습니다. 새 프로젝트라면 [GX Core 소개](https://docs.greatexpectations.io/docs/core/introduction/)와 [최신 실습 예제](https://docs.greatexpectations.io/docs/core/introduction/try_gx/)에서 시작하세요.
 
 ## Overview
 
@@ -39,8 +39,8 @@ $ pip install great_expectations
 
 ## Concepts
 
-저자가 느끼기에도 굉장히 복잡한 편이며 [용어](https://docs.greatexpectations.io/docs/glossary)나 제공되는 [API](https://docs.greatexpectations.io/docs/reference/api_reference) 가 굉장히 많다, 이런 전반적인 개념은 실제로 구축하면서 추가로 살펴보도록 하고 이 포스팅에서는 제공하는 튜토리얼 내용에 집중해서 기본적인 개념만 다루도록 하겠다.
-- [Great Expectations 에서 제공하는 튜토리얼](https://docs.greatexpectations.io/docs/tutorials/getting_started/tutorial_overview) 기반으로 개념을 간략하게 정리한다
+저자가 느끼기에도 굉장히 복잡한 편이며 [용어](https://docs.greatexpectations.io/docs/reference/learn/glossary/)나 제공되는 [API](https://docs.greatexpectations.io/docs/reference/) 가 굉장히 많다, 이런 전반적인 개념은 실제로 구축하면서 추가로 살펴보도록 하고 이 포스팅에서는 제공하는 튜토리얼 내용에 집중해서 기본적인 개념만 다루도록 하겠다.
+- 당시 Great Expectations에서 제공한 튜토리얼을 바탕으로 개념을 간략하게 정리한다
 
 
 ![](https://velog.velcdn.com/images/srk/post/580d80dc-ca13-44f5-9dca-d805acc8b19b/image.png)

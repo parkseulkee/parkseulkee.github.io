@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NightScene from '../components/NightScene.astro';
 import ArrowRight from '@phosphor-icons/core/bold/arrow-right-bold.svg';
 import ArrowUp from '@phosphor-icons/core/bold/arrow-up-bold.svg';
 import ArrowDown from '@phosphor-icons/core/bold/arrow-down-bold.svg';
@@ -16,7 +17,7 @@ const posts = (await getCollection('blog')).sort(
 <BaseLayout title="SLVIS — 박슬기의 블로그" activeId="home">
   <div class="home">
     <section class="hero">
-      <img src="/images/slvis-night.webp" alt="서울 야경을 배경으로 노트북을 켠 슬비스" width="1487" height="464" fetchpriority="high" />
+      <NightScene />
       <div class="greeting">
         <h1>슬비스 접속 중<Square class="cursor" preserveAspectRatio="none" aria-hidden="true" /></h1>
         <p>슬기님은 글을 쓰고, 저는 야근합니다.</p>
@@ -102,12 +103,6 @@ const posts = (await getCollection('blog')).sort(
     justify-content: space-between;
     padding-bottom: 44px;
   }
-  .hero img {
-    width: 100%;
-    height: clamp(214px, 19cqw, 240px);
-    object-fit: cover;
-    object-position: 85% bottom;
-  }
   .greeting {
     z-index: 1;
     padding-left: 1cqw;
@@ -192,7 +187,6 @@ const posts = (await getCollection('blog')).sort(
   @media (max-width: 720px) {
     .home { display: block; width: 100%; padding: 0; }
     .hero { padding-bottom: 0; }
-    .hero img { height: min(50cqw, 245px); }
     .greeting {
       padding: 8cqw 0 0;
       margin-bottom: -3cqw;
