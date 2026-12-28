@@ -8,7 +8,7 @@ import { careerDuration, joined } from '../lib/career';
 
 <BaseLayout
   title="박슬기 소개 — SLVIS"
-  description={ABOUT.intro}
+  description={ABOUT.intro.join(' ')}
   activeId="about"
   footerHint="[1] 글  [2] 프로젝트  [3] 소개  [4] 홈"
 >
@@ -18,7 +18,9 @@ import { careerDuration, joined } from '../lib/career';
       <SlvisLaptop variant="portrait" width={168} />
       <h1 class="screen sans about-name">{ABOUT.name}</h1>
       <p class="phos about-role">{ABOUT.role}</p>
-      <p class="sans about-intro">{ABOUT.intro}</p>
+      <div class="sans about-intro">
+        {ABOUT.intro.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
 
       <div class="about-rule"><SectionRule title="CONTACT" /></div>
       <ul class="about-contact mono">
@@ -210,6 +212,13 @@ import { careerDuration, joined } from '../lib/career';
     font-size: var(--text-ui);
     line-height: 1.75;
     color: var(--body);
+  }
+  .about-intro p {
+    margin: 0;
+    text-wrap: balance;
+  }
+  .about-intro p + p {
+    margin-top: 10px;
   }
   .about-rule {
     margin-top: 32px;

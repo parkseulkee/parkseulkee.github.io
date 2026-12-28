@@ -19,8 +19,10 @@ export const ABOUT = {
   githubLabel: "github.com/parkseulkee",
   linkedin: "https://www.linkedin.com/in/seulkeepark1709/",
   linkedinLabel: "linkedin/seulkeepark1709",
-  intro:
-    "“지난주보다 광고 클릭이 왜 줄었을까?” 네이버에서 이 질문에 답하는 AI 에이전트 ‘애즈 어시스턴트’의 초기 설계부터 개발, 배포까지 맡았습니다. 쇼핑과 플레이스에서는 판매·유입 통계 파이프라인을 설계하고 운영했습니다.",
+  intro: [
+    "제가 가장 좋아하는 질문은 숫자 뒤에 따라오는 “그래서 어떻게 해야 하죠?”입니다.",
+    "사업자가 자신의 비즈니스를 이해하고 더 나은 결정을 내릴 수 있도록, 데이터 파이프라인부터 AI 에이전트까지 만들어 왔습니다. 제가 만든 기술이 누군가의 실제 행동을 바꾸는 순간에 가장 큰 보람을 느낍니다.",
+  ],
   highlights: [
     { label: "저서", value: "1권", desc: "LLMOps 기술서 출간" },
     { label: "발표", value: "6회+", desc: "사내외 기술 발표" },
