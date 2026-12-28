@@ -13,7 +13,7 @@ export type AboutSkillRow = { cat: string; items: string[] };
 
 export const ABOUT = {
   name: "박슬기",
-  role: "DATA ENGINEER · APPLIED AI",
+  role: "DATA + AGENT ENGINEER",
   email: "qud9787@gmail.com",
   github: "https://github.com/parkseulkee",
   githubLabel: "github.com/parkseulkee",
