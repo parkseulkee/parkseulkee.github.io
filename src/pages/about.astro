@@ -180,7 +180,7 @@ import { careerDuration, joined } from '../lib/career';
   .about-profile {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 0;
     position: sticky;
     top: 16px;
@@ -209,6 +209,7 @@ import { careerDuration, joined } from '../lib/career';
   }
   .about-intro {
     margin: 18px 0 0;
+    text-align: center;
     font-size: var(--text-ui);
     line-height: 1.75;
     color: var(--body);
@@ -401,11 +402,7 @@ import { careerDuration, joined } from '../lib/career';
       max-height: none;
       overflow: visible;
       padding: 0;
-      align-items: center;
       text-align: center;
-    }
-    .about-profile .about-intro {
-      text-align: left;
     }
     .about-body { padding-right: 0; }
   }
