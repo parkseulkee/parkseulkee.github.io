@@ -1,0 +1,49 @@
+media:
+  input: public/images/blog
+  output: /images/blog
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: posts
+    label: 블로그 글
+    type: collection
+    path: src/content/blog
+    filename:
+      template: '{primary}.md'
+      field: create
+    operations:
+      rename: false
+    create:
+      label: 새 글 쓰기
+    view:
+      fields: [title, date, categories]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: subtitle
+        label: 부제
+        type: string
+      - name: date
+        label: 날짜
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: categories
+        label: 카테고리
+        type: string
+      - name: tags
+        label: 태그
+        type: string
+        list: true
+      - name: body
+        label: 본문
+        type: rich-text
